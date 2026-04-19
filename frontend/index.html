@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My-Cinema | Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-50 text-slate-900 font-sans">
+
+    <div class="md:hidden bg-slate-800 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <h1 class="text-xl font-bold">My-cinema 🎬</h1>
+        <button id="burger-btn" class="p-2 focus:outline-none hover:bg-slate-700 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="flex">
+        <nav id="sidebar" class="bg-slate-800 h-screen w-64 fixed shadow-xl z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="p-6 text-white text-2xl font-bold border-b border-slate-700 hidden md:block">
+                <a href="index.html">My-cinema 🎬</a>
+            </div>
+            
+            <ul class="mt-6 space-y-1">
+                <li>
+                    <a href="index.html" class="flex items-center p-4 bg-blue-600 text-white font-medium transition-colors">
+                        <span class="mr-3">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="films.html" class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">🎥</span> Films
+                    </a>
+                </li>
+                <li>
+                    <a href="salles.html" class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">🏢</span> Salles
+                    </a>
+                </li>
+                <li>
+                    <a href="seance.html" class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">📅</span> Séances
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-64 p-6 md:p-10 min-h-screen">
+            <header class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800">Tableau de bord</h1>
+                <p class="text-slate-500 mt-2">Bienvenue dans votre outil de gestion cinématographique.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <a href="films.html" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        🎥
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 mb-2">Gestion des Films</h2>
+                    <p class="text-slate-500 text-sm">Ajoutez, modifiez ou supprimez les films de votre catalogue.</p>
+                    <div class="mt-6 text-blue-600 font-semibold text-sm flex items-center">
+                        Y accéder <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </a>
+
+                <a href="salles.html" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        🏢
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 mb-2">Gestion des Salles</h2>
+                    <p class="text-slate-500 text-sm">Configurez vos salles, leurs capacités et leurs équipements.</p>
+                    <div class="mt-6 text-emerald-600 font-semibold text-sm flex items-center">
+                        Y accéder <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </a>
+
+                <a href="seance.html" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        📅
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 mb-2">Séances</h2>
+                    <p class="text-slate-500 text-sm">Gérez le planning des projections et les horaires.</p>
+                    <div class="mt-6 text-purple-600 font-semibold text-sm flex items-center">
+                        Y accéder <span class="ml-2 transform group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </a>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        burgerBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+    </script>
+</body>
+
+</html>

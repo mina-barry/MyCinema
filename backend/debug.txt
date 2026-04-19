@@ -1,0 +1,12 @@
+Movie Object
+(
+    [id] => 18
+    [title] => Titanic 
+    [description] => 
+Southampton, 10 avril 1912. Le paquebot le plus grand et le plus moderne du monde, réputé pour son insubmersibilité, le "Titanic", appareille pour son premier voyage. Quatre jours plus tard, il heurte un iceberg. A son bord, un artiste pauvre et une grande bourgeoise tombent amoureux.
+    [duration] => 121
+    [release_year] => 
+    [genre] => 
+    [director] => James cameron
+    [poster] => 
+)

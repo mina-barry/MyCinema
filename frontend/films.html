@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My-Cinema | Gestion des Films</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <div class="md:hidden bg-slate-800 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <h1 class="text-xl font-bold">My-cinema 🎬</h1>
+        <button id="burger-btn" class="p-2 focus:outline-none hover:bg-slate-700 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="flex">
+        <nav id="sidebar"
+            class="bg-slate-800 h-screen w-64 fixed shadow-xl z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="p-6 text-white text-2xl font-bold border-b border-slate-700 hidden md:block">
+                <a href="index.html">My-cinema 🎬</a>
+            </div>
+
+            <ul class="mt-6 space-y-1">
+                <li>
+                    <a href="index.html"
+                        class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="films.html"
+                        class="flex items-center p-4 bg-blue-600 text-white font-medium transition-colors">
+                        <span class="mr-3">🎥</span> Films
+                    </a>
+                </li>
+                <li>
+                    <a href="salles.html"
+                        class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">🏢</span> Salles
+                    </a>
+                </li>
+                <li>
+                    <a href="seance.html"
+                        class="flex items-center p-4 text-gray-300 hover:bg-slate-700 hover:text-white transition-colors">
+                        <span class="mr-3">📅</span> Séances
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+        <main class="flex-1 md:ml-64 p-4 md:p-8 min-h-screen">
+
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-2xl font-extrabold text-slate-800">Gestion des Films</h1>
+                    <p class="text-slate-500 text-sm">Consultez et gérez votre catalogue cinématographique.</p>
+                </div>
+                <button onclick="addMovieModal()"
+                    class="bg-emerald-600 text-white font-bold py-2.5 px-6 rounded-md shadow-sm hover:bg-emerald-700 hover:shadow-lg transition-all transform active:scale-95 flex items-center">
+                    <span class="mr-2 text-xl">+</span> Ajouter un film
+                </button>
+            </div>
+
+            <section id="movies-section" class="bg-white rounded-md shadow-sm border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4 font-semibold text-white-700">Titre</th>
+                                <th class="p-4 font-semibold text-white-700 hidden lg:table-cell">Description</th>
+                                <th class="p-4 font-semibold text-white-700">Durée</th>
+                                <th class="p-4 font-semibold text-white-700 hidden md:table-cell">Réalisateur</th>
+                                <th class="p-4 font-semibold text-white-700">Année</th>
+                                <th class="p-4 font-semibold text-white-700">Genre</th>
+                                <th class="p-4 font-semibold text-white-700 w-38 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movie-table-body" class="divide-y divide-gray-50">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-center p-4 bg-slate-50 border-t border-gray-100 gap-4">
+                    <span id="page-info" class="text-sm font-medium text-slate-600">Page 1 sur 1</span>
+                    <div class="flex gap-2">
+                        <button id="prev-page"
+                            class="px-4 py-2 bg-white border border-gray-200 text-slate-700 rounded-lg hover:bg-gray-50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            Précédent
+                        </button>
+                        <button id="next-page"
+                            class="px-4 py-2 bg-white border border-gray-200 text-slate-700 rounded-lg hover:bg-gray-50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            Suivant
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="view-modal"
+        class="fixed inset-0 bg-black/60 z-[60] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white">
+                <h2 id="modal-title" class="text-xl font-bold text-slate-800">Détails du film</h2>
+                <button onclick="closeViewModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <div class="p-6 flex flex-col md:flex-row gap-6">
+                <div id="modal-poster-container"
+                    class="w-full md:w-48 h-72 bg-slate-200 rounded-md flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                </div>
+                <div class="flex-1 space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Réalisateur</span>
+                        <p id="modal-director" class="text-slate-700 font-medium"></p>
+                    </div>
+                    <div class="flex gap-6">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Année</span>
+                            <p id="modal-year" class="text-slate-700 font-medium"></p>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Durée</span>
+                            <p id="modal-duration" class="text-slate-700 font-medium"></p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Synopsis</span>
+                        <p id="modal-description" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="sticky bottom-0 p-4 border-t bg-slate-50 flex justify-end">
+                <button onclick="closeViewModal()" class="px-4 py-2 bg-slate-800 text-white rounded-md font-bold">
+                    Fermer
+                </button>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+ <style>
+        .truncate-cell {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        burgerBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+    </script>
+
+    <script src="films.js"></script>
+</body>
+
+</html>
